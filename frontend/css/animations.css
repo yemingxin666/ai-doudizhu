@@ -1,0 +1,154 @@
+@keyframes deal-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+}
+
+.deal-anim {
+    animation: deal-in 0.35s ease-out forwards;
+}
+
+@keyframes play-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0.85;
+        transform: scale(0.96) translateY(-15px);
+    }
+}
+
+.play-anim {
+    animation: play-out 0.4s ease-out;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fade-in 0.35s ease-out;
+}
+
+@keyframes bomb-shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-6px, -4px); }
+    20% { transform: translate(6px, 4px); }
+    30% { transform: translate(-4px, 6px); }
+    40% { transform: translate(4px, -6px); }
+    50% { transform: translate(-6px, 4px); }
+    60% { transform: translate(6px, -4px); }
+    70% { transform: translate(-4px, -6px); }
+    80% { transform: translate(4px, 6px); }
+    90% { transform: translate(-6px, -4px); }
+}
+
+.bomb-effect {
+    animation: bomb-shake 0.6s ease-in-out;
+}
+
+.bomb-effect::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255,100,0,0.2) 0%, transparent 60%);
+    pointer-events: none;
+    animation: bomb-flash 0.6s ease-out;
+    z-index: 999;
+}
+
+@keyframes bomb-flash {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes rocket-flash {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.rocket-effect::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255,215,0,0.35) 0%, transparent 50%),
+        radial-gradient(circle at 30% 40%, rgba(255,50,0,0.2) 0%, transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(255,50,0,0.2) 0%, transparent 40%);
+    pointer-events: none;
+    animation: rocket-flash 1s ease-out;
+    z-index: 999;
+}
+
+@keyframes winner-glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+    50% { text-shadow: 0 0 30px rgba(255,215,0,1), 0 0 60px rgba(255,215,0,0.5), 0 0 90px rgba(255,215,0,0.2); }
+}
+
+.winner-glow {
+    animation: winner-glow 1s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+    animation: slide-up 0.5s ease-out;
+}
+
+@keyframes typing-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+#thinking-text::after {
+    content: '|';
+    animation: typing-cursor 0.7s ease-in-out infinite;
+    color: #ffd700;
+    font-weight: normal;
+}
+
+#thinking-text.done::after {
+    display: none;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card-enter {
+    animation: card-enter 0.3s ease-out forwards;
+}
+
+@keyframes subtle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.subtle-float {
+    animation: subtle-float 3s ease-in-out infinite;
+}

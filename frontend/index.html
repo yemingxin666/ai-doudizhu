@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 模型博弈实验室</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/table.css">
+    <link rel="stylesheet" href="/static/css/cards.css">
+    <link rel="stylesheet" href="/static/css/players.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <div id="header">
+            <div class="header-left">
+                <span class="title">AI 模型博弈实验室</span>
+            </div>
+            <div class="header-center">
+                <span id="round-info">等待开始...</span>
+            </div>
+            <div class="header-right">
+                <button id="btn-mute" class="btn-icon" onclick="toggleMute()" title="静音/取消静音">&#x1f50a;</button>
+                <button id="btn-test" onclick="testAllModels()">测试连接</button>
+                <button id="btn-start" onclick="startGame()">开始对局</button>
+                <button id="btn-stop" onclick="stopGame()" style="display:none">停止</button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div id="table">
+            <!-- Center play area -->
+            <div id="center-area">
+                <div id="last-play"></div>
+            </div>
+
+            <!-- 底牌 (牌桌底部居中) -->
+            <div id="dizhu-cards-area">
+                <div class="dizhu-label">底牌</div>
+                <div id="dizhu-cards"></div>
+            </div>
+
+            <!-- Thinking panel -->
+            <div id="thinking-panel">
+                <div class="thinking-header">
+                    <span class="thinking-icon">&#x1f4ad;</span>
+                    <span id="thinking-name">等待中</span>
+                </div>
+                <div id="thinking-text"></div>
+            </div>
+        </div>
+
+        <!-- Right sidebar -->
+        <div id="right-sidebar">
+            <div id="history-panel">
+                <div class="history-title">出牌记录</div>
+                <div id="history-list"></div>
+            </div>
+            <div id="score-panel">
+                <div class="score-title">模型评估</div>
+                <div id="score-list"></div>
+            </div>
+        </div>
+
+        <!-- Model selector (half-hidden) -->
+        <div id="model-selector" class="model-selector">
+            <div class="seat-chip" id="chip-0" onclick="toggleSeatMenu(0)">
+                <span class="chip-status" id="chip-status-0"></span>
+                <span class="chip-label">左</span>
+                <span class="chip-model" id="chip-model-0">Claude</span>
+            </div>
+            <div class="seat-chip" id="chip-1" onclick="toggleSeatMenu(1)">
+                <span class="chip-status" id="chip-status-1"></span>
+                <span class="chip-label">上</span>
+                <span class="chip-model" id="chip-model-1">GPT</span>
+            </div>
+            <div class="seat-chip" id="chip-2" onclick="toggleSeatMenu(2)">
+                <span class="chip-status" id="chip-status-2"></span>
+                <span class="chip-label">右</span>
+                <span class="chip-model" id="chip-model-2">ZhiPu</span>
+            </div>
+            <!-- Dropdown menu (shared, positioned dynamically) -->
+            <div id="seat-dropdown" class="seat-dropdown" style="display:none"></div>
+        </div>
+
+        <!-- Sidebar toggle (mobile) -->
+        <button id="btn-sidebar-toggle" onclick="toggleSidebar()">&#x2630;</button>
+
+        <!-- Game over overlay -->
+        <div id="game-over" class="overlay" style="display:none">
+            <div class="overlay-content">
+                <h2 id="winner-text"></h2>
+                <p id="winner-detail"></p>
+                <p class="next-hint">下一局即将开始...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/sound.js"></script>
+    <script src="/static/js/card-renderer.js"></script>
+    <script src="/static/js/game.js"></script>
+    <script src="/static/js/renderer.js"></script>
+    <script src="/static/js/thinking.js"></script>
+    <script src="/static/js/animation.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
